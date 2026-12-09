@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPOOKY — Minimalist Online Photobooth</title>
+  <link rel="canonical" href="https://spookybooth.com/" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <a href="index.html" class="brand-logo">SPOOKY <span class="doodle-star">✦</span></a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="photobooth.html">Photobooth</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="reviews.html">Reviews</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <div class="search-wrapper">
+        <input type="search" id="globalSearch" class="search-input" placeholder="Search frames & stickers..." />
+      </div>
+      <span id="userGreeting" style="font-size:0.82rem; color:var(--text-brown);"></span>
+      <button id="authActionBtn" class="btn btn-outline btn-sm">Logout</button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="container hero">
+    <div>
+      <span class="hero-badge">✦ Minimalist Digital Studio — spookybooth.com</span>
+      <h1>Let's Capture Your Little Moments.</h1>
+      <p>
+        SPOOKY is an aesthetic online photobooth designed for quiet, timeless keepsakes. Snap four sequential poses, dress them in curated frames, add delicate doodles, and download your strip in seconds.
+      </p>
+      <div class="hero-cta-group">
+        <a href="photobooth.html" class="btn btn-primary">Start Photobooth</a>
+        <a href="gallery.html" class="btn btn-outline">Explore Gallery</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="sample-strip">
+        <div class="sample-slot">01 ✦ Candid Smile</div>
+        <div class="sample-slot">02 ✿ Soft Laugh</div>
+        <div class="sample-slot">03 ♡ Peace Sign</div>
+        <div class="sample-slot">04 ✦ Cozy Pose</div>
+        <div class="sample-strip-footer">SPOOKY</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="container">
+    <div class="section-header">
+      <h2>Three Effortless Steps</h2>
+      <p>No studio booking required—just your camera and a moment worth keeping.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <h3>01. Strike 4 Poses</h3>
+        <p style="color:var(--text-brown); font-size:0.9rem; margin-top:0.5rem;">
+          Allow camera access and follow our gentle 3-second countdown for four consecutive snapshots.
+        </p>
+      </div>
+      <div class="card">
+        <h3>02. Frame & Decorate</h3>
+        <p style="color:var(--text-brown); font-size:0.9rem; margin-top:0.5rem;">
+          Choose from cream, beige, or charcoal frames and place resizable star, flower, or chibi stickers.
+        </p>
+      </div>
+      <div class="card">
+        <h3>03. Save & Download</h3>
+        <p style="color:var(--text-brown); font-size:0.9rem; margin-top:0.5rem;">
+          Export a crisp vertical photo strip directly to your device or save it to the SPOOKY cloud gallery.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Subscriber Opt-in -->
+  <section class="container">
+    <div class="newsletter-box">
+      <h2>Stay in the Loop ✿</h2>
+      <p style="color:var(--text-brown); max-width:460px; margin:0.5rem auto 0;">
+        Receive occasional updates when new seasonal frames and hand-drawn sticker packs arrive.
+      </p>
+      <form id="newsletterForm" class="newsletter-form">
+        <div class="newsletter-input-row">
+          <input type="email" id="subEmail" placeholder="Enter your email address" required />
+          <button type="submit" class="btn btn-primary">Subscribe</button>
+        </div>
+        <label class="consent-label">
+          <input type="checkbox" id="subConsent" required />
+          I agree to receive frame drops and studio updates from SPOOKY.
+        </label>
+        <div id="subFeedback" class="form-feedback"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <div class="brand-logo" style="margin-bottom:0.6rem;">SPOOKY</div>
+        <p style="color:var(--text-brown); font-size:0.88rem; max-width:300px;">
+          Let's Capture Your Little Moments. A modern minimalist photobooth built for everyday memories.
+        </p>
+      </div>
+      <div>
+        <h4 style="margin-bottom:0.7rem;">Navigation</h4>
+        <ul style="list-style:none; font-size:0.88rem; color:var(--text-brown); line-height:2;">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="photobooth.html">Photobooth</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="reviews.html">Reviews</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="margin-bottom:0.7rem;">Domain & Support</h4>
+        <p style="font-size:0.88rem; color:var(--text-brown);">spookybooth.com</p>
+        <p style="font-size:0.88rem; color:var(--text-brown);">hello@spookybooth.com</p>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 SPOOKY Photobooth. All rights reserved.</div>
+  </footer>
+
+  <!-- Live Chat Widget -->
+  <button id="chatWidgetBtn" class="chat-widget-btn">✦ Live Chat</button>
+  <div id="chatPopup" class="chat-popup">
+    <div class="chat-header">
+      <strong>SPOOKY Support</strong>
+      <button id="closeChat" style="background:none;border:none;cursor:pointer;font-size:1.1rem;">×</button>
+    </div>
+    <div id="chatBody" class="chat-body">
+      <div class="chat-msg-support">Hi there! Need help with your camera, frames, or downloads?</div>
+    </div>
+    <form id="chatForm" class="chat-footer">
+      <input type="text" id="chatInput" placeholder="Write a message..." required />
+      <button type="submit" class="btn btn-primary btn-sm">Send</button>
+    </form>
+  </div>
+
+  <script type="module" src="js/auth.js"></script>
+  <script type="module" src="js/script.js"></script>
+</body>
+</html>

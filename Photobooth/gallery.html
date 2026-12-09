@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallery — SPOOKY Photobooth</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="brand-logo">SPOOKY <span class="doodle-star">✦</span></a>
+    <button class="menu-toggle" id="menuToggle">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="photobooth.html">Photobooth</a></li>
+      <li><a href="gallery.html" class="active">Gallery</a></li>
+      <li><a href="reviews.html">Reviews</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <div class="nav-actions">
+      <input type="search" id="globalSearch" class="search-input" placeholder="Search frames & stickers..." />
+      <button id="authActionBtn" class="btn btn-outline btn-sm">Logout</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="section-header">
+      <h2>Frames, Stickers & Community Strips</h2>
+      <p>Browse our curated minimalist frames, decorative stickers, and recent cloud snapshots.</p>
+    </div>
+
+    <h3 style="margin-bottom:1rem;">Available Frames</h3>
+    <div class="grid-3" style="margin-bottom:3rem;">
+      <div class="card">
+        <div style="height:120px; background:#FAF7F2; border:1px solid #E2DDD5; border-radius:8px; margin-bottom:1rem; display:flex; align-items:center; justify-content:center;">Classic Cream</div>
+        <h4>Classic Cream</h4>
+        <p style="font-size:0.85rem; color:var(--text-brown); margin:0.4rem 0 1rem;">Warm paper texture inspired by analog film strips.</p>
+        <a href="photobooth.html" class="btn btn-outline btn-sm">Choose Frame</a>
+      </div>
+      <div class="card">
+        <div style="height:120px; background:#EFE8DC; border:1px solid #D6CBB9; border-radius:8px; margin-bottom:1rem; display:flex; align-items:center; justify-content:center;">Warm Beige</div>
+        <h4>Warm Beige</h4>
+        <p style="font-size:0.85rem; color:var(--text-brown); margin:0.4rem 0 1rem;">Soft oatmeal tone for cozy indoor portraits.</p>
+        <a href="photobooth.html" class="btn btn-outline btn-sm">Choose Frame</a>
+      </div>
+      <div class="card">
+        <div style="height:120px; background:#2C2926; color:#FAF7F2; border-radius:8px; margin-bottom:1rem; display:flex; align-items:center; justify-content:center;">Soft Charcoal</div>
+        <h4>Soft Charcoal</h4>
+        <p style="font-size:0.85rem; color:var(--text-brown); margin:0.4rem 0 1rem;">High-contrast editorial border for crisp highlights.</p>
+        <a href="photobooth.html" class="btn btn-outline btn-sm">Choose Frame</a>
+      </div>
+    </div>
+
+    <h3 style="margin-bottom:1rem;">Recent Community Photo Strips</h3>
+    <div id="cloudGalleryGrid" class="grid-3">
+      <div class="card" style="grid-column: 1 / -1; text-align:center;">
+        <p style="color:var(--text-brown);">Loading saved photo strips from Firebase...</p>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="js/auth.js"></script>
+  <script type="module" src="js/script.js"></script>
+  <script type="module">
+    import { db } from "./js/firebase.js";
+    import { collection, query, where, orderBy, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const grid = document.getElementById("cloudGalleryGrid");
+    const q = query(collection(db, "photos"), where("isPublic", "==", true), orderBy("createdAt", "desc"));
+
+    onSnapshot(q, (snap) => {
+      grid.innerHTML = "";
+      if (snap.empty) {
+        grid.innerHTML = `<div class="card" style="grid-column:1/-1;text-align:center;"><p style="color:var(--text-brown);">No saved strips yet. <a href="photobooth.html" style="text-decoration:underline;">Take the first photo!</a></p></div>`;
+        return;
+      }
+      snap.forEach((doc) => {
+        const d = doc.data();
+        const card = document.createElement("div");
+        card.className = "card";
+        card.style.textAlign = "center";
+        card.innerHTML = `
+          <img src="${d.imageUrl}" alt="Photo strip" style="max-height:320px; border-radius:8px; margin-bottom:0.8rem;" />
+          <p style="font-size:0.85rem; font-weight:600;">Captured by ${d.userName}</p>
+        `;
+        grid.appendChild(card);
+      });
+    });
+  </script>
+</body>
+</html>
