@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Booth Studio — SPOOKY Photobooth</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/photobooth.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="brand-logo">SPOOKY <span class="doodle-star">✦</span></a>
+    <button class="menu-toggle" id="menuToggle">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="photobooth.html" class="active">Photobooth</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="reviews.html">Reviews</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <div class="nav-actions">
+      <input type="search" id="globalSearch" class="search-input" placeholder="Filter frames/stickers..." />
+      <button id="authActionBtn" class="btn btn-outline btn-sm">Logout</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="section-header" style="margin-bottom:2rem;">
+      <h2>Spooky Photo Studio</h2>
+      <p id="cameraStatus">Initializing camera...</p>
+    </div>
+
+    <div class="booth-layout">
+      <!-- Kiri: Kamera & 4 Slot Foto -->
+      <div class="camera-stage">
+        <div class="video-container">
+          <video id="webcam" autoplay playsinline></video>
+          <div id="countdownOverlay" class="countdown-overlay">3</div>
+          <div id="flashEffect" class="flash-effect"></div>
+        </div>
+
+        <div class="shot-thumbnails">
+          <div class="shot-thumb" id="thumb-1">Shot 1</div>
+          <div class="shot-thumb" id="thumb-2">Shot 2</div>
+          <div class="shot-thumb" id="thumb-3">Shot 3</div>
+          <div class="shot-thumb" id="thumb-4">Shot 4</div>
+        </div>
+
+        <div style="display:flex; gap:0.8rem; justify-content:center; flex-wrap:wrap;">
+          <button id="startCameraBtn" class="btn btn-outline">Enable Camera</button>
+          <button id="takePhotoBtn" class="btn btn-primary" disabled>Take Photo (4 Shots)</button>
+          <button id="retakeBtn" class="btn btn-outline" disabled>Retake</button>
+        </div>
+      </div>
+
+      <!-- Kanan: Photo Strip Editor (Frame, Sticker, Download) -->
+      <div class="editor-panel">
+        <h3 style="margin-bottom:0.8rem;">Customize Your Strip</h3>
+
+        <div class="canvas-wrapper">
+          <canvas id="stripCanvas" width="400" height="1120"></canvas>
+        </div>
+
+        <label style="font-size:0.85rem; font-weight:600;">1. Choose Frame</label>
+        <div id="frameSelector" class="selector-grid"></div>
+
+        <label style="font-size:0.85rem; font-weight:600;">2. Add Stickers (Optional — Drag on strip to move)</label>
+        <div id="stickerSelector" class="selector-grid"></div>
+
+        <div class="sticker-controls">
+          <span>Selected Sticker:</span>
+          <button type="button" id="stickerGrowBtn" class="btn btn-outline btn-sm">+ Size</button>
+          <button type="button" id="stickerShrinkBtn" class="btn btn-outline btn-sm">- Size</button>
+          <button type="button" id="stickerDeleteBtn" class="btn btn-outline btn-sm">Remove</button>
+        </div>
+
+        <div style="display:flex; gap:0.8rem; flex-wrap:wrap;">
+          <button id="downloadPhotoBtn" class="btn btn-primary" style="flex:1;">Download Photo</button>
+          <button id="saveCloudBtn" class="btn btn-outline">Save to Gallery</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="js/auth.js"></script>
+  <script type="module" src="js/script.js"></script>
+  <script type="module" src="js/photobooth.js"></script>
+  <script type="module" src="js/editor.js"></script>
+</body>
+</html>
