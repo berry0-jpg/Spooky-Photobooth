@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — SPOOKY Photobooth</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="brand-logo">SPOOKY <span class="doodle-star">✦</span></a>
+    <button class="menu-toggle" id="menuToggle">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="photobooth.html">Photobooth</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="reviews.html">Reviews</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button id="authActionBtn" class="btn btn-outline btn-sm">Logout</button>
+    </div>
+  </nav>
+
+  <main class="container" style="max-width:760px;">
+    <div class="section-header">
+      <h2>About SPOOKY</h2>
+      <p>"Let's Capture Your Little Moments."</p>
+    </div>
+
+    <div class="card" style="line-height:1.8; color:var(--text-brown);">
+      <p style="margin-bottom:1.2rem;">
+        Despite the playful name, <strong>SPOOKY</strong> was born from a love for calm, tactile, and minimalist photography. We wanted to recreate the charm of classic corner photo booths—without heavy filters, cluttered interfaces, or complicated apps.
+      </p>
+      <p style="margin-bottom:1.2rem;">
+        Using warm cream tones, subtle hand-drawn doodles, and instant browser-based processing, SPOOKY lets you capture four consecutive snapshots right from your laptop or phone and turn them into a clean keepsake strip.
+      </p>
+      <div style="margin-top:2rem; text-align:center;">
+        <a href="photobooth.html" class="btn btn-primary">Step Into the Booth</a>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="js/auth.js"></script>
+  <script type="module" src="js/script.js"></script>
+</body>
+</html>
