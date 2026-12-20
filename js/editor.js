@@ -262,46 +262,74 @@ if (requestedStickerItem) {
 
 }
 
+
 // Interaksi Drag & Drop Sticker pada Canvas
 if (canvas) {
   function getCanvasCoords(e) {
     const rect = canvas.getBoundingClientRect();
     const scaleX = canvas.width / rect.width;
     const scaleY = canvas.height / rect.height;
-    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+
     return {
-      x: (clientX - rect.left) * scaleX,
-      y: (clientY - rect.top) * scaleY
+      x: (e.clientX - rect.left) * scaleX,
+      y: (e.clientY - rect.top) * scaleY
     };
   }
 
-  canvas.addEventListener("mousedown", (e) => {
+  canvas.style.touchAction = "none";
+
+  canvas.addEventListener("pointerdown", (e) => {
+    e.preventDefault();
+
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+
     const pos = getCanvasCoords(e);
     selectedStickerIdx = -1;
+
     for (let i = activeStickers.length - 1; i >= 0; i--) {
       const st = activeStickers[i];
-      if (Math.abs(pos.x - st.x) <= st.size / 2 && Math.abs(pos.y - st.y) <= st.size / 2) {
+
+      if (
+        Math.abs(pos.x - st.x) <= st.size / 2 &&
+        Math.abs(pos.y - st.y) <= st.size / 2
+      ) {
         selectedStickerIdx = i;
         isDragging = true;
-        dragOffset = { x: pos.x - st.x, y: pos.y - st.y };
+
+        dragOffset = {
+          x: pos.x - st.x,
+          y: pos.y - st.y
+        };
+
+        canvas.setPointerCapture(e.pointerId);
         break;
       }
     }
+
     renderEditorCanvas();
   });
 
-  canvas.addEventListener("mousemove", (e) => {
+  canvas.addEventListener("pointermove", (e) => {
     if (!isDragging || selectedStickerIdx === -1) return;
+
+    e.preventDefault();
+
     const pos = getCanvasCoords(e);
+
     activeStickers[selectedStickerIdx].x = pos.x - dragOffset.x;
     activeStickers[selectedStickerIdx].y = pos.y - dragOffset.y;
+
     renderEditorCanvas();
   });
 
-  window.addEventListener("mouseup", () => {
+  function stopStickerDragging() {
     isDragging = false;
-  });
+  }
+
+  canvas.addEventListener("pointerup", stopStickerDragging);
+  canvas.addEventListener("pointercancel", stopStickerDragging);
+  canvas.addEventListener("lostpointercapture", stopStickerDragging);
+}
 
   // Kontrol Resize & Hapus Sticker
   document.getElementById("stickerGrowBtn")?.addEventListener("click", () => {
