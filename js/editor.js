@@ -329,7 +329,7 @@ if (canvas) {
   canvas.addEventListener("pointerup", stopStickerDragging);
   canvas.addEventListener("pointercancel", stopStickerDragging);
   canvas.addEventListener("lostpointercapture", stopStickerDragging);
-}
+
 
   // Kontrol Resize & Hapus Sticker
   document.getElementById("stickerGrowBtn")?.addEventListener("click", () => {
